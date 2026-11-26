@@ -15,6 +15,12 @@ public class AcDbContext : DbContext
 
     public DbSet<WorkOrder> WorkOrders => Set<WorkOrder>();
 
+    public DbSet<WorkOrderAssignment> WorkOrderAssignments =>
+    Set<WorkOrderAssignment>();
+
+    public DbSet<WorkOrderActivity> WorkOrderActivities =>
+        Set<WorkOrderActivity>();
+
     public DbSet<MaintenancePlan> MaintenancePlans =>
         Set<MaintenancePlan>();
 
@@ -27,6 +33,7 @@ public class AcDbContext : DbContext
         Set<ActivityQuestion>();
 
     public DbSet<Question> Questions => Set<Question>();
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

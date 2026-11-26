@@ -19,7 +19,7 @@ public sealed class WorkOrderRepository
 
     public async Task AddAsync(
         WorkOrder workOrder,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         await _context.WorkOrders.AddAsync(
             workOrder,
@@ -28,7 +28,7 @@ public sealed class WorkOrderRepository
 
     public async Task<WorkOrder?> GetByIdAsync(
         Guid id,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         return await _context.WorkOrders
             .FirstOrDefaultAsync(
@@ -39,13 +39,13 @@ public sealed class WorkOrderRepository
 
     public async Task<WorkOrder?> GetByIdWithDetailsAsync(
         Guid id,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         return await _context.WorkOrders
             .AsSplitQuery()
             .Include(x => x.Activities)
                 .ThenInclude(x => x.Questions)
-            .Include(x => x.Activities)
+            .Include(x => x.Activities) 
                 .ThenInclude(x => x.Answers)
             .FirstOrDefaultAsync(
                 x => x.Id == id,

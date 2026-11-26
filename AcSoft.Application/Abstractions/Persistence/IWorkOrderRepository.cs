@@ -9,13 +9,13 @@ public interface IWorkOrderRepository
 {
     Task AddAsync(
         WorkOrder workOrder,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 
     Task<WorkOrder?> GetByIdAsync(
         Guid id,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 
     Task<WorkOrder?> GetByIdWithDetailsAsync(
         Guid id,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 }
