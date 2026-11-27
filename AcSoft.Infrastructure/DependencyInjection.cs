@@ -22,7 +22,10 @@ public static class DependencyInjection
                 "No se encontró la cadena de conexión AcSoftConnection.");
 
         services.AddDbContext<AcDbContext>(options =>
-            options.UseNpgsql(connectionString));
+        options
+            .UseNpgsql(
+                configuration.GetConnectionString("AcSoftConnection"))
+            .UseSnakeCaseNamingConvention());
 
         services.AddScoped<IMaintenancePlanRepository, MaintenancePlanRepository>();
 

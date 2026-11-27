@@ -1,5 +1,6 @@
 ﻿using AcSoft.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using EFCore.NamingConventions;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -41,5 +42,7 @@ public class AcDbContext : DbContext
 
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(AcDbContext).Assembly);
+
     }
+
 }
