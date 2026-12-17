@@ -8,501 +8,599 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace AcSoft.Infrastructure.Persistence.Migrations;
-
-[DbContext(typeof(AcDbContext))]
-partial class AcDbContextModelSnapshot : ModelSnapshot
+namespace AcSoft.Infrastructure.Persistence.Migrations
 {
-    protected override void BuildModel(ModelBuilder modelBuilder)
+    [DbContext(typeof(AcDbContext))]
+    partial class AcDbContextModelSnapshot : ModelSnapshot
     {
+        protected override void BuildModel(ModelBuilder modelBuilder)
+        {
 #pragma warning disable 612, 618
-        modelBuilder
-            .HasAnnotation("ProductVersion", "10.0.15")
-            .HasAnnotation("Relational:MaxIdentifierLength", 63);
-
-        NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.Activity", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<string>("Code")
-                    .IsRequired()
-                    .HasMaxLength(30)
-                    .HasColumnType("character varying(30)");
-
-                b.Property<string>("Description")
-                    .IsRequired()
-                    .HasMaxLength(500)
-                    .HasColumnType("character varying(500)");
-
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(150)
-                    .HasColumnType("character varying(150)");
-
-                b.HasKey("Id");
-
-                b.HasIndex("Code")
-                    .IsUnique();
-
-                b.ToTable("Activities", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.ActivityAnswer", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("QuestionId")
-                    .HasColumnType("uuid");
-
-                b.Property<Guid?>("WorkOrderActivityId")
-                    .HasColumnType("uuid");
-
-                b.HasKey("Id");
-
-                b.HasIndex("WorkOrderActivityId");
-
-                b.ToTable("ActivityAnswers", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.ActivityQuestion", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("ActivityId")
-                    .HasColumnType("uuid");
-
-                b.Property<bool>("IsRequired")
-                    .HasColumnType("boolean");
-
-                b.Property<Guid>("QuestionId")
-                    .HasColumnType("uuid");
-
-                b.Property<int>("Sequence")
-                    .HasColumnType("integer");
-
-                b.HasKey("Id");
-
-                b.HasIndex("QuestionId");
-
-                b.HasIndex("ActivityId", "Sequence")
-                    .IsUnique();
-
-                b.ToTable("ActivityQuestions", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.MaintenancePlan", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<string>("Code")
-                    .IsRequired()
-                    .HasMaxLength(30)
-                    .HasColumnType("character varying(30)");
-
-                b.Property<string>("Description")
-                    .HasMaxLength(500)
-                    .HasColumnType("character varying(500)");
-
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(150)
-                    .HasColumnType("character varying(150)");
-
-                b.Property<int>("Status")
-                    .HasColumnType("integer");
-
-                b.HasKey("Id");
-
-                b.HasIndex("Code")
-                    .IsUnique();
-
-                b.ToTable("MaintenancePlans", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.MaintenancePlanActivity", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("ActivityId")
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("MaintenancePlanId")
-                    .HasColumnType("uuid");
-
-                b.Property<int>("Moment")
-                    .HasColumnType("integer");
-
-                b.Property<int>("Sequence")
-                    .HasColumnType("integer");
-
-                b.HasKey("Id");
-
-                b.HasIndex("ActivityId");
-
-                b.HasIndex("MaintenancePlanId", "Moment", "Sequence")
-                    .IsUnique();
-
-                b.ToTable("MaintenancePlanActivities", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.Question", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<int>("AnswerType")
-                    .HasColumnType("integer");
-
-                b.Property<string>("Code")
-                    .IsRequired()
-                    .HasMaxLength(30)
-                    .HasColumnType("character varying(30)");
-
-                b.Property<int?>("MeasurementType")
-                    .HasColumnType("integer");
-
-                b.Property<string>("Text")
-                    .IsRequired()
-                    .HasMaxLength(500)
-                    .HasColumnType("character varying(500)");
-
-                b.HasKey("Id");
-
-                b.HasIndex("Code")
-                    .IsUnique();
-
-                b.ToTable("Questions", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrder", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("CustomerId")
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("EquipmentId")
-                    .HasColumnType("uuid");
-
-                b.Property<string>("Number")
-                    .IsRequired()
-                    .HasMaxLength(30)
-                    .HasColumnType("character varying(30)");
-
-                b.Property<int>("Status")
-                    .HasColumnType("integer");
-
-                b.HasKey("Id");
-
-                b.HasIndex("Number")
-                    .IsUnique();
-
-                b.ToTable("WorkOrders", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivity", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("ActivityId")
-                    .HasColumnType("uuid");
-
-                b.Property<bool>("IsCompleted")
-                    .HasColumnType("boolean");
-
-                b.Property<bool>("IsUnplanned")
-                    .HasColumnType("boolean");
-
-                b.Property<int>("Moment")
-                    .HasColumnType("integer");
-
-                b.Property<int>("Sequence")
-                    .HasColumnType("integer");
-
-                b.Property<Guid>("WorkOrderId")
-                    .HasColumnType("uuid");
-
-                b.HasKey("Id");
-
-                b.HasIndex("ActivityId");
-
-                b.HasIndex("WorkOrderId", "Moment", "Sequence")
-                    .IsUnique();
-
-                b.ToTable("WorkOrderActivities", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivityQuestion", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<int>("AnswerType")
-                    .HasColumnType("integer");
-
-                b.Property<bool>("IsRequired")
-                    .HasColumnType("boolean");
-
-                b.Property<int?>("MeasurementType")
-                    .HasColumnType("integer");
-
-                b.Property<string>("QuestionCode")
-                    .IsRequired()
-                    .HasMaxLength(30)
-                    .HasColumnType("character varying(30)");
-
-                b.Property<Guid>("QuestionId")
-                    .HasColumnType("uuid");
-
-                b.Property<string>("QuestionText")
-                    .IsRequired()
-                    .HasMaxLength(500)
-                    .HasColumnType("character varying(500)");
-
-                b.Property<int>("Sequence")
-                    .HasColumnType("integer");
-
-                b.Property<Guid>("WorkOrderActivityId")
-                    .HasColumnType("uuid");
-
-                b.HasKey("Id");
-
-                b.HasIndex("WorkOrderActivityId", "Sequence")
-                    .IsUnique();
-
-                b.ToTable("WorkOrderActivityQuestions", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderAssignment", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<DateTimeOffset>("AssignedAt")
-                    .HasColumnType("timestamp with time zone");
-
-                b.Property<int?>("EndReason")
-                    .HasColumnType("integer");
-
-                b.Property<Guid>("TechnicianId")
-                    .HasColumnType("uuid");
-
-                b.Property<DateTimeOffset?>("UnassignedAt")
-                    .HasColumnType("timestamp with time zone");
-
-                b.Property<Guid>("WorkOrderId")
-                    .HasColumnType("uuid");
-
-                b.HasKey("Id");
-
-                b.HasIndex("WorkOrderId")
-                    .IsUnique()
-                    .HasFilter("\"UnassignedAt\" IS NULL");
-
-                b.ToTable("WorkOrderAssignments", (string)null);
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.ActivityAnswer", b =>
-            {
-                b.HasOne("AcSoft.Domain.Entities.WorkOrderActivity", null)
-                    .WithMany("Answers")
-                    .HasForeignKey("WorkOrderActivityId")
-                    .OnDelete(DeleteBehavior.Cascade);
-
-                b.OwnsOne("AcSoft.Domain.ValueObjects.AnswerValue", "Value", b1 =>
-                    {
-                        b1.Property<Guid>("ActivityAnswerId")
-                            .HasColumnType("uuid");
-
-                        b1.Property<decimal?>("NumericValue")
-                            .HasColumnType("numeric")
-                            .HasColumnName("NumericValue");
-
-                        b1.Property<int?>("Status")
-                            .HasColumnType("integer")
-                            .HasColumnName("AnswerStatus");
-
-                        b1.Property<string>("TextValue")
-                            .HasMaxLength(1000)
-                            .HasColumnType("character varying(1000)")
-                            .HasColumnName("TextValue");
-
-                        b1.Property<int>("Type")
-                            .HasColumnType("integer")
-                            .HasColumnName("AnswerType");
-
-                        b1.HasKey("ActivityAnswerId");
-
-                        b1.ToTable("ActivityAnswers");
-
-                        b1.WithOwner()
-                            .HasForeignKey("ActivityAnswerId");
-
-                        b1.OwnsMany("AcSoft.Domain.ValueObjects.MeasurementReading", "Measurements", b2 =>
-                            {
-                                b2.Property<Guid>("ActivityAnswerId")
-                                    .HasColumnType("uuid");
-
-                                b2.Property<int>("Id")
-                                    .ValueGeneratedOnAdd()
-                                    .HasColumnType("integer");
-
-                                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b2.Property<int>("Id"));
-
-                                b2.Property<string>("Point")
-                                    .IsRequired()
-                                    .HasMaxLength(50)
-                                    .HasColumnType("character varying(50)");
-
-                                b2.HasKey("ActivityAnswerId", "Id");
-
-                                b2.ToTable("AnswerMeasurements", (string)null);
-
-                                b2.WithOwner()
-                                    .HasForeignKey("ActivityAnswerId");
-
-                                b2.OwnsOne("AcSoft.Domain.ValueObjects.MeasurementValue", "Value", b3 =>
-                                    {
-                                        b3.Property<Guid>("MeasurementReadingActivityAnswerId")
-                                            .HasColumnType("uuid");
-
-                                        b3.Property<int>("MeasurementReadingId")
-                                            .HasColumnType("integer");
-
-                                        b3.Property<int>("Type")
-                                            .HasColumnType("integer")
-                                            .HasColumnName("MeasurementType");
-
-                                        b3.Property<decimal>("Value")
-                                            .HasColumnType("numeric")
-                                            .HasColumnName("MeasuredValue");
-
-                                        b3.HasKey("MeasurementReadingActivityAnswerId", "MeasurementReadingId");
-
-                                        b3.ToTable("AnswerMeasurements");
-
-                                        b3.WithOwner()
-                                            .HasForeignKey("MeasurementReadingActivityAnswerId", "MeasurementReadingId");
-                                    });
-
-                                b2.Navigation("Value")
-                                    .IsRequired();
-                            });
-
-                        b1.Navigation("Measurements");
-                    });
-
-                b.Navigation("Value")
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.ActivityQuestion", b =>
-            {
-                b.HasOne("AcSoft.Domain.Entities.Activity", null)
-                    .WithMany("Questions")
-                    .HasForeignKey("ActivityId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
-                b.HasOne("AcSoft.Domain.Entities.Question", "Question")
-                    .WithMany()
-                    .HasForeignKey("QuestionId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-
-                b.Navigation("Question");
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.MaintenancePlanActivity", b =>
-            {
-                b.HasOne("AcSoft.Domain.Entities.Activity", null)
-                    .WithMany()
-                    .HasForeignKey("ActivityId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-
-                b.HasOne("AcSoft.Domain.Entities.MaintenancePlan", null)
-                    .WithMany("Activities")
-                    .HasForeignKey("MaintenancePlanId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivity", b =>
-            {
-                b.HasOne("AcSoft.Domain.Entities.Activity", null)
-                    .WithMany()
-                    .HasForeignKey("ActivityId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-
-                b.HasOne("AcSoft.Domain.Entities.WorkOrder", null)
-                    .WithMany("Activities")
-                    .HasForeignKey("WorkOrderId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivityQuestion", b =>
-            {
-                b.HasOne("AcSoft.Domain.Entities.WorkOrderActivity", null)
-                    .WithMany("Questions")
-                    .HasForeignKey("WorkOrderActivityId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderAssignment", b =>
-            {
-                b.HasOne("AcSoft.Domain.Entities.WorkOrder", null)
-                    .WithMany("Assignments")
-                    .HasForeignKey("WorkOrderId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.Activity", b =>
-            {
-                b.Navigation("Questions");
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.MaintenancePlan", b =>
-            {
-                b.Navigation("Activities");
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrder", b =>
-            {
-                b.Navigation("Activities");
-
-                b.Navigation("Assignments");
-            });
-
-        modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivity", b =>
-            {
-                b.Navigation("Answers");
-
-                b.Navigation("Questions");
-            });
+            modelBuilder
+                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.Activity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("name");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activities");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activities_code");
+
+                    b.ToTable("activities", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.ActivityAnswer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<Guid>("WorkOrderActivityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_order_activity_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activity_answers");
+
+                    b.HasIndex("WorkOrderActivityId")
+                        .HasDatabaseName("ix_activity_answers_work_order_activity_id");
+
+                    b.ToTable("activity_answers", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.ActivityQuestion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_id");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_required");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence");
+
+                    b.HasKey("Id")
+                        .HasName("pk_activity_questions");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_activity_questions_question_id");
+
+                    b.HasIndex("ActivityId", "Sequence")
+                        .IsUnique()
+                        .HasDatabaseName("ix_activity_questions_activity_id_sequence");
+
+                    b.ToTable("activity_questions", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.MaintenancePlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_maintenance_plans");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_maintenance_plans_code");
+
+                    b.ToTable("maintenance_plans", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.MaintenancePlanActivity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_id");
+
+                    b.Property<Guid>("MaintenancePlanId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("maintenance_plan_id");
+
+                    b.Property<int>("Moment")
+                        .HasColumnType("integer")
+                        .HasColumnName("moment");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence");
+
+                    b.HasKey("Id")
+                        .HasName("pk_maintenance_plan_activities");
+
+                    b.HasIndex("ActivityId")
+                        .HasDatabaseName("ix_maintenance_plan_activities_activity_id");
+
+                    b.HasIndex("MaintenancePlanId", "Moment", "Sequence")
+                        .IsUnique()
+                        .HasDatabaseName("ix_maintenance_plan_activities_maintenance_plan_id_moment_sequ");
+
+                    b.ToTable("maintenance_plan_activities", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.Question", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AnswerType")
+                        .HasColumnType("integer")
+                        .HasColumnName("answer_type");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("code");
+
+                    b.Property<int?>("MeasurementType")
+                        .HasColumnType("integer")
+                        .HasColumnName("measurement_type");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("text");
+
+                    b.HasKey("Id")
+                        .HasName("pk_questions");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_questions_code");
+
+                    b.ToTable("questions", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("CustomerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("customer_id");
+
+                    b.Property<Guid>("EquipmentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("equipment_id");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("number");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("pk_work_orders");
+
+                    b.HasIndex("Number")
+                        .IsUnique()
+                        .HasDatabaseName("ix_work_orders_number");
+
+                    b.ToTable("work_orders", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("activity_id");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_completed");
+
+                    b.Property<bool>("IsUnplanned")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_unplanned");
+
+                    b.Property<int>("Moment")
+                        .HasColumnType("integer")
+                        .HasColumnName("moment");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence");
+
+                    b.Property<Guid>("WorkOrderId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_order_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_work_order_activities");
+
+                    b.HasIndex("ActivityId")
+                        .HasDatabaseName("ix_work_order_activities_activity_id");
+
+                    b.HasIndex("WorkOrderId", "Moment", "Sequence")
+                        .IsUnique()
+                        .HasDatabaseName("ix_work_order_activities_work_order_id_moment_sequence");
+
+                    b.ToTable("work_order_activities", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivityQuestion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AnswerType")
+                        .HasColumnType("integer")
+                        .HasColumnName("answer_type");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_required");
+
+                    b.Property<int?>("MeasurementType")
+                        .HasColumnType("integer")
+                        .HasColumnName("measurement_type");
+
+                    b.Property<string>("QuestionCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("question_code");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("question_id");
+
+                    b.Property<string>("QuestionText")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("question_text");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence");
+
+                    b.Property<Guid>("WorkOrderActivityId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_order_activity_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_work_order_activity_questions");
+
+                    b.HasIndex("WorkOrderActivityId", "Sequence")
+                        .IsUnique()
+                        .HasDatabaseName("ix_work_order_activity_questions_work_order_activity_id_sequen");
+
+                    b.ToTable("work_order_activity_questions", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderAssignment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("AssignedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("assigned_at");
+
+                    b.Property<int?>("EndReason")
+                        .HasColumnType("integer")
+                        .HasColumnName("end_reason");
+
+                    b.Property<Guid>("TechnicianId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("technician_id");
+
+                    b.Property<DateTimeOffset?>("UnassignedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("unassigned_at");
+
+                    b.Property<Guid>("WorkOrderId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("work_order_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_work_order_assignments");
+
+                    b.HasIndex("WorkOrderId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_work_order_assignments_work_order_id")
+                        .HasFilter("\"unassigned_at\" IS NULL");
+
+                    b.ToTable("work_order_assignments", (string)null);
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.ActivityAnswer", b =>
+                {
+                    b.HasOne("AcSoft.Domain.Entities.WorkOrderActivity", null)
+                        .WithMany("Answers")
+                        .HasForeignKey("WorkOrderActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_answers_work_order_activities_work_order_activity_");
+
+                    b.OwnsOne("AcSoft.Domain.ValueObjects.AnswerValue", "Value", b1 =>
+                        {
+                            b1.Property<Guid>("ActivityAnswerId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("id");
+
+                            b1.Property<decimal?>("NumericValue")
+                                .HasColumnType("numeric")
+                                .HasColumnName("numeric_value");
+
+                            b1.Property<int?>("Status")
+                                .HasColumnType("integer")
+                                .HasColumnName("answer_status");
+
+                            b1.Property<string>("TextValue")
+                                .HasMaxLength(1000)
+                                .HasColumnType("character varying(1000)")
+                                .HasColumnName("text_value");
+
+                            b1.Property<int>("Type")
+                                .HasColumnType("integer")
+                                .HasColumnName("answer_type");
+
+                            b1.HasKey("ActivityAnswerId");
+
+                            b1.ToTable("activity_answers");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ActivityAnswerId")
+                                .HasConstraintName("fk_activity_answers_activity_answers_id");
+
+                            b1.OwnsMany("AcSoft.Domain.ValueObjects.MeasurementReading", "Measurements", b2 =>
+                                {
+                                    b2.Property<Guid>("ActivityAnswerId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("activity_answer_id");
+
+                                    b2.Property<int>("Id")
+                                        .ValueGeneratedOnAdd()
+                                        .HasColumnType("integer")
+                                        .HasColumnName("id");
+
+                                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b2.Property<int>("Id"));
+
+                                    b2.Property<string>("Point")
+                                        .IsRequired()
+                                        .HasMaxLength(50)
+                                        .HasColumnType("character varying(50)")
+                                        .HasColumnName("point");
+
+                                    b2.HasKey("ActivityAnswerId", "Id")
+                                        .HasName("pk_answer_measurements");
+
+                                    b2.ToTable("answer_measurements", (string)null);
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("ActivityAnswerId")
+                                        .HasConstraintName("fk_answer_measurements_activity_answers_activity_answer_id");
+
+                                    b2.OwnsOne("AcSoft.Domain.ValueObjects.MeasurementValue", "Value", b3 =>
+                                        {
+                                            b3.Property<Guid>("MeasurementReadingActivityAnswerId")
+                                                .HasColumnType("uuid")
+                                                .HasColumnName("activity_answer_id");
+
+                                            b3.Property<int>("MeasurementReadingId")
+                                                .HasColumnType("integer")
+                                                .HasColumnName("id");
+
+                                            b3.Property<int>("Type")
+                                                .HasColumnType("integer")
+                                                .HasColumnName("measurement_type");
+
+                                            b3.Property<decimal>("Value")
+                                                .HasColumnType("numeric")
+                                                .HasColumnName("measured_value");
+
+                                            b3.HasKey("MeasurementReadingActivityAnswerId", "MeasurementReadingId");
+
+                                            b3.ToTable("answer_measurements");
+
+                                            b3.WithOwner()
+                                                .HasForeignKey("MeasurementReadingActivityAnswerId", "MeasurementReadingId")
+                                                .HasConstraintName("fk_answer_measurements_answer_measurements_activity_answer_id_");
+                                        });
+
+                                    b2.Navigation("Value")
+                                        .IsRequired();
+                                });
+
+                            b1.Navigation("Measurements");
+                        });
+
+                    b.Navigation("Value")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.ActivityQuestion", b =>
+                {
+                    b.HasOne("AcSoft.Domain.Entities.Activity", null)
+                        .WithMany("Questions")
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_questions_activities_activity_id");
+
+                    b.HasOne("AcSoft.Domain.Entities.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_activity_questions_questions_question_id");
+
+                    b.Navigation("Question");
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.MaintenancePlanActivity", b =>
+                {
+                    b.HasOne("AcSoft.Domain.Entities.Activity", null)
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_maintenance_plan_activities_activities_activity_id");
+
+                    b.HasOne("AcSoft.Domain.Entities.MaintenancePlan", null)
+                        .WithMany("Activities")
+                        .HasForeignKey("MaintenancePlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_maintenance_plan_activities_maintenance_plans_maintenance_p");
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivity", b =>
+                {
+                    b.HasOne("AcSoft.Domain.Entities.Activity", null)
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_order_activities_activities_activity_id");
+
+                    b.HasOne("AcSoft.Domain.Entities.WorkOrder", null)
+                        .WithMany("Activities")
+                        .HasForeignKey("WorkOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_order_activities_work_orders_work_order_id");
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivityQuestion", b =>
+                {
+                    b.HasOne("AcSoft.Domain.Entities.WorkOrderActivity", null)
+                        .WithMany("Questions")
+                        .HasForeignKey("WorkOrderActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_order_activity_questions_work_order_activities_work_or");
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderAssignment", b =>
+                {
+                    b.HasOne("AcSoft.Domain.Entities.WorkOrder", null)
+                        .WithMany("Assignments")
+                        .HasForeignKey("WorkOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_work_order_assignments_work_orders_work_order_id");
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.Activity", b =>
+                {
+                    b.Navigation("Questions");
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.MaintenancePlan", b =>
+                {
+                    b.Navigation("Activities");
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrder", b =>
+                {
+                    b.Navigation("Activities");
+
+                    b.Navigation("Assignments");
+                });
+
+            modelBuilder.Entity("AcSoft.Domain.Entities.WorkOrderActivity", b =>
+                {
+                    b.Navigation("Answers");
+
+                    b.Navigation("Questions");
+                });
 #pragma warning restore 612, 618
+        }
     }
 }

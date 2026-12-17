@@ -24,7 +24,7 @@ public static class DependencyInjection
         services.AddDbContext<AcDbContext>(options =>
         options
             .UseNpgsql(
-                configuration.GetConnectionString("AcSoftConnection"))
+                configuration.GetConnectionString(connectionString))
             .UseSnakeCaseNamingConvention());
 
         services.AddScoped<IMaintenancePlanRepository, MaintenancePlanRepository>();
@@ -32,7 +32,9 @@ public static class DependencyInjection
         services.AddScoped<IActivityRepository, ActivityRepository>();
 
         services.AddScoped<IWorkOrderRepository, WorkOrderRepository>();
+        services.AddScoped<IWorkSessionRepository, WorkSessionRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+
 
         return services;
     }

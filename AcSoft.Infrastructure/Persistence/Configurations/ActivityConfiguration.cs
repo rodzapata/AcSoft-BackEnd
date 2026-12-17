@@ -12,7 +12,7 @@ public sealed class ActivityConfiguration
 {
     public void Configure(EntityTypeBuilder<Activity> builder)
     {
-        builder.ToTable("Activities");
+        builder.ToTable("activities");
 
         builder.HasKey(x => x.Id);
 

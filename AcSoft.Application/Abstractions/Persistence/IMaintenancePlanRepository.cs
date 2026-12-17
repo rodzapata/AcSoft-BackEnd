@@ -9,5 +9,5 @@ public interface IMaintenancePlanRepository
 {
     Task<MaintenancePlan?> GetByIdWithActivitiesAsync(
         Guid id,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 }

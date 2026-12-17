@@ -12,7 +12,7 @@ public sealed class MaintenancePlanConfiguration
 {
     public void Configure(EntityTypeBuilder<MaintenancePlan> builder)
     {
-        builder.ToTable("MaintenancePlans");
+        builder.ToTable("maintenance_plans");
 
         builder.HasKey(x => x.Id);
 

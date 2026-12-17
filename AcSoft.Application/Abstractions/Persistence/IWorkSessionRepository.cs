@@ -9,9 +9,9 @@ public interface IWorkSessionRepository
 {
     Task<WorkSession?> GetActiveByTechnicianAsync(
         Guid technicianId,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 
     Task AddAsync(
         WorkSession workSession,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 }

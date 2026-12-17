@@ -13,7 +13,7 @@ public sealed class WorkOrderActivityQuestionConfiguration
     public void Configure(
         EntityTypeBuilder<WorkOrderActivityQuestion> builder)
     {
-        builder.ToTable("WorkOrderActivityQuestions");
+        builder.ToTable("work_order_activity_questions");
 
         builder.HasKey(x => x.Id);
 

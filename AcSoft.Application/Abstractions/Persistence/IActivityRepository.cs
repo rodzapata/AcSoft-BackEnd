@@ -9,5 +9,5 @@ public interface IActivityRepository
 {
     Task<Activity?> GetByIdWithQuestionsAsync(
         Guid id,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 }

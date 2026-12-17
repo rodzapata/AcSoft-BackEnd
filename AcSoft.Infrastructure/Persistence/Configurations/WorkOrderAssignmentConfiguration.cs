@@ -13,7 +13,7 @@ public sealed class WorkOrderAssignmentConfiguration
     public void Configure(
         EntityTypeBuilder<WorkOrderAssignment> builder)
     {
-        builder.ToTable("WorkOrderAssignments");
+        builder.ToTable("work_order_assignments");
 
         builder.HasKey(x => x.Id);
 
@@ -33,7 +33,7 @@ public sealed class WorkOrderAssignmentConfiguration
         // Una orden no puede tener dos asignaciones activas.
         builder.HasIndex(x => x.WorkOrderId)
             .IsUnique()
-            .HasFilter("\"UnassignedAt\" IS NULL");
+            .HasFilter("\"unassigned_at\" IS NULL");
     }
 }
 

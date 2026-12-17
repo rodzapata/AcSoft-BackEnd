@@ -1,155 +1,155 @@
 ﻿CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
-    "MigrationId" character varying(150) NOT NULL,
-    "ProductVersion" character varying(32) NOT NULL,
-    CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY ("MigrationId")
+    migration_id character varying(150) NOT NULL,
+    product_version character varying(32) NOT NULL,
+    CONSTRAINT pk___ef_migrations_history PRIMARY KEY (migration_id)
 );
 
 START TRANSACTION;
-CREATE TABLE "Activities" (
-    "Id" uuid NOT NULL,
-    "Code" character varying(30) NOT NULL,
-    "Name" character varying(150) NOT NULL,
-    "Description" character varying(500) NOT NULL,
-    CONSTRAINT "PK_Activities" PRIMARY KEY ("Id")
+CREATE TABLE activities (
+    id uuid NOT NULL,
+    code character varying(30) NOT NULL,
+    name character varying(150) NOT NULL,
+    description character varying(500) NOT NULL,
+    CONSTRAINT pk_activities PRIMARY KEY (id)
 );
 
-CREATE TABLE "MaintenancePlans" (
-    "Id" uuid NOT NULL,
-    "Code" character varying(30) NOT NULL,
-    "Name" character varying(150) NOT NULL,
-    "Description" character varying(500),
-    "Status" integer NOT NULL,
-    CONSTRAINT "PK_MaintenancePlans" PRIMARY KEY ("Id")
+CREATE TABLE maintenance_plans (
+    id uuid NOT NULL,
+    code character varying(30) NOT NULL,
+    name character varying(150) NOT NULL,
+    description character varying(500),
+    status integer NOT NULL,
+    CONSTRAINT pk_maintenance_plans PRIMARY KEY (id)
 );
 
-CREATE TABLE "Questions" (
-    "Id" uuid NOT NULL,
-    "Code" character varying(30) NOT NULL,
-    "Text" character varying(500) NOT NULL,
-    "AnswerType" integer NOT NULL,
-    "MeasurementType" integer,
-    CONSTRAINT "PK_Questions" PRIMARY KEY ("Id")
+CREATE TABLE questions (
+    id uuid NOT NULL,
+    code character varying(30) NOT NULL,
+    text character varying(500) NOT NULL,
+    answer_type integer NOT NULL,
+    measurement_type integer,
+    CONSTRAINT pk_questions PRIMARY KEY (id)
 );
 
-CREATE TABLE "WorkOrders" (
-    "Id" uuid NOT NULL,
-    "Number" character varying(30) NOT NULL,
-    "CustomerId" uuid NOT NULL,
-    "EquipmentId" uuid NOT NULL,
-    "Status" integer NOT NULL,
-    CONSTRAINT "PK_WorkOrders" PRIMARY KEY ("Id")
+CREATE TABLE work_orders (
+    id uuid NOT NULL,
+    number character varying(30) NOT NULL,
+    customer_id uuid NOT NULL,
+    equipment_id uuid NOT NULL,
+    status integer NOT NULL,
+    CONSTRAINT pk_work_orders PRIMARY KEY (id)
 );
 
-CREATE TABLE "MaintenancePlanActivities" (
-    "Id" uuid NOT NULL,
-    "MaintenancePlanId" uuid NOT NULL,
-    "ActivityId" uuid NOT NULL,
-    "Moment" integer NOT NULL,
-    "Sequence" integer NOT NULL,
-    CONSTRAINT "PK_MaintenancePlanActivities" PRIMARY KEY ("Id"),
-    CONSTRAINT "FK_MaintenancePlanActivities_Activities_ActivityId" FOREIGN KEY ("ActivityId") REFERENCES "Activities" ("Id") ON DELETE RESTRICT,
-    CONSTRAINT "FK_MaintenancePlanActivities_MaintenancePlans_MaintenancePlanId" FOREIGN KEY ("MaintenancePlanId") REFERENCES "MaintenancePlans" ("Id") ON DELETE CASCADE
+CREATE TABLE maintenance_plan_activities (
+    id uuid NOT NULL,
+    maintenance_plan_id uuid NOT NULL,
+    activity_id uuid NOT NULL,
+    moment integer NOT NULL,
+    sequence integer NOT NULL,
+    CONSTRAINT pk_maintenance_plan_activities PRIMARY KEY (id),
+    CONSTRAINT fk_maintenance_plan_activities_activities_activity_id FOREIGN KEY (activity_id) REFERENCES activities (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_maintenance_plan_activities_maintenance_plans_maintenance_p FOREIGN KEY (maintenance_plan_id) REFERENCES maintenance_plans (id) ON DELETE CASCADE
 );
 
-CREATE TABLE "ActivityQuestions" (
-    "Id" uuid NOT NULL,
-    "ActivityId" uuid NOT NULL,
-    "QuestionId" uuid NOT NULL,
-    "Sequence" integer NOT NULL,
-    "IsRequired" boolean NOT NULL,
-    CONSTRAINT "PK_ActivityQuestions" PRIMARY KEY ("Id"),
-    CONSTRAINT "FK_ActivityQuestions_Activities_ActivityId" FOREIGN KEY ("ActivityId") REFERENCES "Activities" ("Id") ON DELETE CASCADE,
-    CONSTRAINT "FK_ActivityQuestions_Questions_QuestionId" FOREIGN KEY ("QuestionId") REFERENCES "Questions" ("Id") ON DELETE RESTRICT
+CREATE TABLE activity_questions (
+    id uuid NOT NULL,
+    activity_id uuid NOT NULL,
+    question_id uuid NOT NULL,
+    sequence integer NOT NULL,
+    is_required boolean NOT NULL,
+    CONSTRAINT pk_activity_questions PRIMARY KEY (id),
+    CONSTRAINT fk_activity_questions_activities_activity_id FOREIGN KEY (activity_id) REFERENCES activities (id) ON DELETE CASCADE,
+    CONSTRAINT fk_activity_questions_questions_question_id FOREIGN KEY (question_id) REFERENCES questions (id) ON DELETE RESTRICT
 );
 
-CREATE TABLE "WorkOrderActivities" (
-    "Id" uuid NOT NULL,
-    "IsUnplanned" boolean NOT NULL,
-    "WorkOrderId" uuid NOT NULL,
-    "ActivityId" uuid NOT NULL,
-    "Moment" integer NOT NULL,
-    "Sequence" integer NOT NULL,
-    "IsCompleted" boolean NOT NULL,
-    CONSTRAINT "PK_WorkOrderActivities" PRIMARY KEY ("Id"),
-    CONSTRAINT "FK_WorkOrderActivities_Activities_ActivityId" FOREIGN KEY ("ActivityId") REFERENCES "Activities" ("Id") ON DELETE RESTRICT,
-    CONSTRAINT "FK_WorkOrderActivities_WorkOrders_WorkOrderId" FOREIGN KEY ("WorkOrderId") REFERENCES "WorkOrders" ("Id") ON DELETE CASCADE
+CREATE TABLE work_order_activities (
+    id uuid NOT NULL,
+    is_unplanned boolean NOT NULL,
+    work_order_id uuid NOT NULL,
+    activity_id uuid NOT NULL,
+    moment integer NOT NULL,
+    sequence integer NOT NULL,
+    is_completed boolean NOT NULL,
+    CONSTRAINT pk_work_order_activities PRIMARY KEY (id),
+    CONSTRAINT fk_work_order_activities_activities_activity_id FOREIGN KEY (activity_id) REFERENCES activities (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_work_order_activities_work_orders_work_order_id FOREIGN KEY (work_order_id) REFERENCES work_orders (id) ON DELETE CASCADE
 );
 
-CREATE TABLE "WorkOrderAssignments" (
-    "Id" uuid NOT NULL,
-    "WorkOrderId" uuid NOT NULL,
-    "TechnicianId" uuid NOT NULL,
-    "AssignedAt" timestamp with time zone NOT NULL,
-    "UnassignedAt" timestamp with time zone,
-    "EndReason" integer,
-    CONSTRAINT "PK_WorkOrderAssignments" PRIMARY KEY ("Id"),
-    CONSTRAINT "FK_WorkOrderAssignments_WorkOrders_WorkOrderId" FOREIGN KEY ("WorkOrderId") REFERENCES "WorkOrders" ("Id") ON DELETE CASCADE
+CREATE TABLE work_order_assignments (
+    id uuid NOT NULL,
+    work_order_id uuid NOT NULL,
+    technician_id uuid NOT NULL,
+    assigned_at timestamp with time zone NOT NULL,
+    unassigned_at timestamp with time zone,
+    end_reason integer,
+    CONSTRAINT pk_work_order_assignments PRIMARY KEY (id),
+    CONSTRAINT fk_work_order_assignments_work_orders_work_order_id FOREIGN KEY (work_order_id) REFERENCES work_orders (id) ON DELETE CASCADE
 );
 
-CREATE TABLE "ActivityAnswers" (
-    "Id" uuid NOT NULL,
-    "QuestionId" uuid NOT NULL,
-    "AnswerType" integer NOT NULL,
-    "AnswerStatus" integer,
-    "NumericValue" numeric,
-    "TextValue" character varying(1000),
-    "WorkOrderActivityId" uuid,
-    CONSTRAINT "PK_ActivityAnswers" PRIMARY KEY ("Id"),
-    CONSTRAINT "FK_ActivityAnswers_WorkOrderActivities_WorkOrderActivityId" FOREIGN KEY ("WorkOrderActivityId") REFERENCES "WorkOrderActivities" ("Id") ON DELETE CASCADE
+CREATE TABLE activity_answers (
+    id uuid NOT NULL,
+    question_id uuid NOT NULL,
+    answer_type integer NOT NULL,
+    answer_status integer,
+    numeric_value numeric,
+    text_value character varying(1000),
+    work_order_activity_id uuid NOT NULL,
+    CONSTRAINT pk_activity_answers PRIMARY KEY (id),
+    CONSTRAINT fk_activity_answers_work_order_activities_work_order_activity_ FOREIGN KEY (work_order_activity_id) REFERENCES work_order_activities (id) ON DELETE CASCADE
 );
 
-CREATE TABLE "WorkOrderActivityQuestions" (
-    "Id" uuid NOT NULL,
-    "WorkOrderActivityId" uuid NOT NULL,
-    "QuestionId" uuid NOT NULL,
-    "QuestionCode" character varying(30) NOT NULL,
-    "QuestionText" character varying(500) NOT NULL,
-    "Sequence" integer NOT NULL,
-    "IsRequired" boolean NOT NULL,
-    "AnswerType" integer NOT NULL,
-    "MeasurementType" integer,
-    CONSTRAINT "PK_WorkOrderActivityQuestions" PRIMARY KEY ("Id"),
-    CONSTRAINT "FK_WorkOrderActivityQuestions_WorkOrderActivities_WorkOrderAct~" FOREIGN KEY ("WorkOrderActivityId") REFERENCES "WorkOrderActivities" ("Id") ON DELETE CASCADE
+CREATE TABLE work_order_activity_questions (
+    id uuid NOT NULL,
+    work_order_activity_id uuid NOT NULL,
+    question_id uuid NOT NULL,
+    question_code character varying(30) NOT NULL,
+    question_text character varying(500) NOT NULL,
+    sequence integer NOT NULL,
+    is_required boolean NOT NULL,
+    answer_type integer NOT NULL,
+    measurement_type integer,
+    CONSTRAINT pk_work_order_activity_questions PRIMARY KEY (id),
+    CONSTRAINT fk_work_order_activity_questions_work_order_activities_work_or FOREIGN KEY (work_order_activity_id) REFERENCES work_order_activities (id) ON DELETE CASCADE
 );
 
-CREATE TABLE "AnswerMeasurements" (
-    "ActivityAnswerId" uuid NOT NULL,
-    "Id" integer GENERATED BY DEFAULT AS IDENTITY,
-    "Point" character varying(50) NOT NULL,
-    "MeasurementType" integer NOT NULL,
-    "MeasuredValue" numeric NOT NULL,
-    CONSTRAINT "PK_AnswerMeasurements" PRIMARY KEY ("ActivityAnswerId", "Id"),
-    CONSTRAINT "FK_AnswerMeasurements_ActivityAnswers_ActivityAnswerId" FOREIGN KEY ("ActivityAnswerId") REFERENCES "ActivityAnswers" ("Id") ON DELETE CASCADE
+CREATE TABLE answer_measurements (
+    activity_answer_id uuid NOT NULL,
+    id integer GENERATED BY DEFAULT AS IDENTITY,
+    point character varying(50) NOT NULL,
+    measurement_type integer NOT NULL,
+    measured_value numeric NOT NULL,
+    CONSTRAINT pk_answer_measurements PRIMARY KEY (activity_answer_id, id),
+    CONSTRAINT fk_answer_measurements_activity_answers_activity_answer_id FOREIGN KEY (activity_answer_id) REFERENCES activity_answers (id) ON DELETE CASCADE
 );
 
-CREATE UNIQUE INDEX "IX_Activities_Code" ON "Activities" ("Code");
+CREATE UNIQUE INDEX ix_activities_code ON activities (code);
 
-CREATE INDEX "IX_ActivityAnswers_WorkOrderActivityId" ON "ActivityAnswers" ("WorkOrderActivityId");
+CREATE INDEX ix_activity_answers_work_order_activity_id ON activity_answers (work_order_activity_id);
 
-CREATE UNIQUE INDEX "IX_ActivityQuestions_ActivityId_Sequence" ON "ActivityQuestions" ("ActivityId", "Sequence");
+CREATE UNIQUE INDEX ix_activity_questions_activity_id_sequence ON activity_questions (activity_id, sequence);
 
-CREATE INDEX "IX_ActivityQuestions_QuestionId" ON "ActivityQuestions" ("QuestionId");
+CREATE INDEX ix_activity_questions_question_id ON activity_questions (question_id);
 
-CREATE INDEX "IX_MaintenancePlanActivities_ActivityId" ON "MaintenancePlanActivities" ("ActivityId");
+CREATE INDEX ix_maintenance_plan_activities_activity_id ON maintenance_plan_activities (activity_id);
 
-CREATE UNIQUE INDEX "IX_MaintenancePlanActivities_MaintenancePlanId_Moment_Sequence" ON "MaintenancePlanActivities" ("MaintenancePlanId", "Moment", "Sequence");
+CREATE UNIQUE INDEX ix_maintenance_plan_activities_maintenance_plan_id_moment_sequ ON maintenance_plan_activities (maintenance_plan_id, moment, sequence);
 
-CREATE UNIQUE INDEX "IX_MaintenancePlans_Code" ON "MaintenancePlans" ("Code");
+CREATE UNIQUE INDEX ix_maintenance_plans_code ON maintenance_plans (code);
 
-CREATE UNIQUE INDEX "IX_Questions_Code" ON "Questions" ("Code");
+CREATE UNIQUE INDEX ix_questions_code ON questions (code);
 
-CREATE INDEX "IX_WorkOrderActivities_ActivityId" ON "WorkOrderActivities" ("ActivityId");
+CREATE INDEX ix_work_order_activities_activity_id ON work_order_activities (activity_id);
 
-CREATE UNIQUE INDEX "IX_WorkOrderActivities_WorkOrderId_Moment_Sequence" ON "WorkOrderActivities" ("WorkOrderId", "Moment", "Sequence");
+CREATE UNIQUE INDEX ix_work_order_activities_work_order_id_moment_sequence ON work_order_activities (work_order_id, moment, sequence);
 
-CREATE UNIQUE INDEX "IX_WorkOrderActivityQuestions_WorkOrderActivityId_Sequence" ON "WorkOrderActivityQuestions" ("WorkOrderActivityId", "Sequence");
+CREATE UNIQUE INDEX ix_work_order_activity_questions_work_order_activity_id_sequen ON work_order_activity_questions (work_order_activity_id, sequence);
 
-CREATE UNIQUE INDEX "IX_WorkOrderAssignments_WorkOrderId" ON "WorkOrderAssignments" ("WorkOrderId") WHERE "UnassignedAt" IS NULL;
+CREATE UNIQUE INDEX ix_work_order_assignments_work_order_id ON work_order_assignments (work_order_id) WHERE "unassigned_at" IS NULL;
 
-CREATE UNIQUE INDEX "IX_WorkOrders_Number" ON "WorkOrders" ("Number");
+CREATE UNIQUE INDEX ix_work_orders_number ON work_orders (number);
 
-INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
-VALUES ('20261127154353_InitialCreate', '10.0.15');
+INSERT INTO "__EFMigrationsHistory" (migration_id, product_version)
+VALUES ('20261216195505_InitialCreate', '10.0.15');
 
 COMMIT;
 

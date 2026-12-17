@@ -12,7 +12,7 @@ public sealed class WorkOrderActivityConfiguration
 {
     public void Configure(EntityTypeBuilder<WorkOrderActivity> builder)
     {
-        builder.ToTable("WorkOrderActivities");
+        builder.ToTable("work_order_activities");
 
         builder.HasKey(x => x.Id);
 
@@ -60,6 +60,7 @@ public sealed class WorkOrderActivityConfiguration
         builder.HasMany(x => x.Answers)
             .WithOne()
             .HasForeignKey("WorkOrderActivityId")
+            .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.Navigation(x => x.Answers)

@@ -9,7 +9,7 @@ public sealed class ActivityAnswerConfiguration
 {
     public void Configure(EntityTypeBuilder<ActivityAnswer> builder)
     {
-        builder.ToTable("ActivityAnswers");
+        builder.ToTable("activity_answers");
 
         builder.HasKey(x => x.Id);
 
@@ -21,23 +21,23 @@ public sealed class ActivityAnswerConfiguration
         builder.OwnsOne(x => x.Value, answer =>
         {
             answer.Property(x => x.Type)
-                .HasColumnName("AnswerType")
+                .HasColumnName("answer_type")
                 .IsRequired();
 
             answer.Property(x => x.Status)
-                .HasColumnName("AnswerStatus");
+                .HasColumnName("answer_status");
 
             answer.Property(x => x.NumericValue)
-                .HasColumnName("NumericValue");
+                .HasColumnName("numeric_value");
 
             answer.Property(x => x.TextValue)
-                .HasColumnName("TextValue")
+                .HasColumnName("text_value")
                 .HasMaxLength(1000);
 
             // Mediciones asociadas a la respuesta.
             answer.OwnsMany(x => x.Measurements, measurement =>
             {
-                measurement.ToTable("AnswerMeasurements");
+                measurement.ToTable("answer_measurements");
 
                 measurement.WithOwner()
                     .HasForeignKey("ActivityAnswerId");
@@ -53,11 +53,11 @@ public sealed class ActivityAnswerConfiguration
                 measurement.OwnsOne(x => x.Value, value =>
                 {
                     value.Property(x => x.Type)
-                        .HasColumnName("MeasurementType")
+                        .HasColumnName("measurement_type")
                         .IsRequired();
 
                     value.Property(x => x.Value)
-                        .HasColumnName("MeasuredValue")
+                        .HasColumnName("measured_value")
                         .IsRequired();
                 });
             });

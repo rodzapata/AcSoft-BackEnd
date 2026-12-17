@@ -12,7 +12,7 @@ public sealed class WorkOrderConfiguration
 {
     public void Configure(EntityTypeBuilder<WorkOrder> builder)
     {
-        builder.ToTable("WorkOrders");
+        builder.ToTable("work_orders");
 
         builder.HasKey(x => x.Id);
 
